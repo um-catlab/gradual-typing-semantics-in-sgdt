@@ -911,20 +911,20 @@ throughout the paper.
 
 \end{example}
 
-\begin{example}[Nondeterminism]\label{ex:nondeterminism}
-  The theory of nondeterminism $\nondet$ models computations that can make
-  nondeterministic choices. The signature $\Sigma_{\nondet}$ contains a single
-  operation $\choose$ with $\tau_{\choose} = 2$ and $\gamma_{\choose} = 0$. The
-  equations specify that the operation is associative, commutative, and
-  idempotent.
+% \begin{example}[Nondeterminism]\label{ex:nondeterminism}
+%   The theory of nondeterminism $\nondet$ models computations that can make
+%   nondeterministic choices. The signature $\Sigma_{\nondet}$ contains a single
+%   operation $\choose$ with $\tau_{\choose} = 2$ and $\gamma_{\choose} = 0$. The
+%   equations specify that the operation is associative, commutative, and
+%   idempotent.
 
-  Models of this theory are join-semilattices, that is, a set $B$ equipped with
-  a binary operation that is associative, commutative, and idempotent. The
-  free-model monad for this theory is given by the finite powerset monad
-  $P_f(X)$, the collection of all non-empty finite subsets of $X$; this is the
-  free join-semilattice on $X$. It is possible to define $P_f(X)$ as a
-  higher-inductive type \cite{10.1145/3167085, 10.3217/jucs-023-01-0063}.
-\end{example}
+%   Models of this theory are join-semilattices, that is, a set $B$ equipped with
+%   a binary operation that is associative, commutative, and idempotent. The
+%   free-model monad for this theory is given by the finite powerset monad
+%   $P_f(X)$, the collection of all non-empty finite subsets of $X$; this is the
+%   free join-semilattice on $X$. It is possible to define $P_f(X)$ as a
+%   higher-inductive type \cite{10.1145/3167085, 10.3217/jucs-023-01-0063}.
+% \end{example}
 
 In our next example, the guarded arity is nontrivial:
 %
@@ -2712,9 +2712,8 @@ We next consider three examples utilizing our framework.
 \end{example}
 
 \begin{example}[Several Effects]\label{ex:multi-effects} Let $\calA_{nd}$ be the
-free theory corresponding to the theory of nondeterminism. That is, $\calA_{nd}$
-consists of a single binary choice operation $\choose$, with no equations. Let
-$E$ be a type.
+free theory of nondeterministic choice, with a single binary operation $\choose$
+and no equations. Let $E$ be a type.
 %
 Now define $\calA := \reader{\bool}(\exn{E}(\writer{\str}(\calA_{nd})))$.
 %
@@ -2916,6 +2915,9 @@ join-semilattice (i.e., the finite powerset) is the Egli-Milner ordering
 \cite{plotkin-1976}, and the free monotone algebras are not given by the full
 finite powerset but instead convex hulls of finite subsets. A similar result
 applies when incorporating $\theta$.
+% The primary example is the theory of join-semilattices, given by a binary
+% operation $\vee$ that is associative, commutative and idempotent, which models
+% finite nondeterministic choice
 
 %% The combination of idempotence and
 %% associativity allows for unrestricted duplication of terms. As a
