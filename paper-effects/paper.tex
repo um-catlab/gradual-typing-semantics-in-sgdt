@@ -666,8 +666,30 @@ denotational and operational semantics.
 
 We introduce the notion of a \emph{guarded algebraic theory}, a suitable
 generalization of the notion of algebraic theory where we allow for the
-algebraic operations to have their arguments guarded by the later modality. We
-begin with the notion of a guarded algebraic signature.
+algebraic operations to have their arguments guarded by the later modality.
+%
+In this paper, the only guarded operations we use are computational steps
+(Example~\ref{ex:steps}); the operational semantics uses two of them, $\theta^s$
+and $\theta^b$ (see Section~\ref{sec:operational-semantics}). All other examples are
+ordinary algebraic theories.
+%
+Restricting the definition of guarded algebraic theory to only allow step
+operations would be sufficient for our results. However, our more general notion
+is simpler to define and no more complicated to work with than the step-only
+version, as the notions of signature and model treat ordinary and guarded
+arguments uniformly.
+%
+% Restricting the definition of guarded algebraic theory to step operations would
+% be sufficient for our results. Our version, with the additional generality of
+% arbitrary guarded arities, is easier to define and no more complicated to work
+% with than the step-only version, as the notions of signature and model treat
+% ordinary and guarded arguments uniformly.
+%
+% Including guarded arities in our notion of theory means that a theory extended with
+% steps, along with any equations relating the steps to its operations, is still a
+% guarded theory, so the theory transformers introduced below apply to it directly.
+%
+We begin with the notion of a guarded algebraic signature.
 % TODO cite paper on algebraic effects
 
 A \textbf{guarded algebraic signature} $\Sigma$ consists of a collection of
@@ -952,6 +974,18 @@ $\calA_2$.
 %     (\lambda j'. \oper_1(\lambda i'. b(i',j')))
 %   )
 % \]
+In our uses of the tensor, one of the two theories has only operations with
+ordinary arities, so the commutativity equations take two forms: either two
+ordinary operations $\oper : (\tau, 0)$ and $\oper' : (\tau', 0)$, or an
+ordinary operation $\oper$ and a step operation $\theta$. These are shown below
+on the left and right respectively:
+%
+\[ \oper(\lambda i.\, \oper'(\lambda j.\, x_{ij}))
+     = \oper'(\lambda j.\, \oper(\lambda i.\, x_{ij}))
+   \qquad
+   \oper(\lambda i.\, \theta(\lambda t.\, \tilde{x}\, t\, i))
+     = \theta(\lambda t.\, \oper(\tilde{x}\, t)), \]
+where $\tilde{x} : \later(\tau \to B)$.
 
 \begin{example}
   The theory $\state{S} \otimes \steptheory$ models computations that can
