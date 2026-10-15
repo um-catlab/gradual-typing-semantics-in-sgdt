@@ -341,9 +341,13 @@ group with an error element adjoined.
 % We have also identified a gap between our framework's conditions and the
 % Malcev obstruction discussed above.
 %
-While the lifting condition is sufficient for our proof of graduality,
-it does not appear to be a necessary condition. For instance, the theory of join-semilattices, which can be used to model finite nondeterminism does not satisfy lifting, but is also non-trivial. Theories like these sit in an intermediate space where graduality forces unexpected equations on effectful terms but does not trivialize the language. We leave a more thorough study of these effects for
-future work (Sec. \ref{sec:future-work}).
+While the lifting condition is sufficient for our proof of graduality, it does
+not appear to be a necessary condition. For instance, the theory of
+join-semilattices, which can be used to model finite nondeterminism, does not
+satisfy lifting, but is also non-trivial. Theories like these sit in an
+intermediate space where graduality forces unexpected equations on effectful
+terms but does not trivialize the language. We leave a more thorough study of
+these effects for future work (Sec. \ref{sec:future-work}).
 % \max{This paragraph should go earlier right after you introduce the idea of a
 % lifting condition.}
 
@@ -2898,16 +2902,20 @@ construction in our approach is defined using induction and guarded recursion.
 \subsection{Future Work}\label{sec:future-work}
 
 %\subsection{Semilattice-Like Operations}
-We have shown that Malcev theories are incompatible with gradual typing, and also provided sufficient conditions on a theory for it to be compatible with graduality. However there are intermediate theories who do not satisfy our conditions but do not appear to trivialize when combined with graduality like Malcev theories.
+We have shown that Malcev theories are incompatible with gradual typing, and
+also provided sufficient conditions on a theory for it to be compatible with
+graduality. However, there are intermediate theories that do not satisfy our
+conditions but do not appear to trivialize when combined with graduality like
+Malcev theories.
 %
-The primary example is the theory of join-semilattices, which models
-finite nondeterministic choice, for which the free algebras on set are
-not the carriers of the free monotone algebras. In the classical case
-without accounting for the $\theta$ operation, the induced graduality
-order on the free join-semilattice (i.e., the finite powerset) is the
-Egli-Milner ordering \cite{plotkin-1976}, and the free monotone
-algebras are not given by the full finite powerset but instead convex
-hulls of finite subsets. A similar result applies when incorporating $\theta$.
+The primary example is the theory of join-semilattices, which models finite
+nondeterministic choice, for which the free algebras on sets are not the
+carriers of the free monotone algebras. In the classical case without accounting
+for the $\theta$ operation, the induced graduality order on the free
+join-semilattice (i.e., the finite powerset) is the Egli-Milner ordering
+\cite{plotkin-1976}, and the free monotone algebras are not given by the full
+finite powerset but instead convex hulls of finite subsets. A similar result
+applies when incorporating $\theta$.
 
 %% The combination of idempotence and
 %% associativity allows for unrestricted duplication of terms. As a
