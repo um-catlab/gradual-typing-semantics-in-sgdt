@@ -926,7 +926,9 @@ throughout the paper.
 %   higher-inductive type \cite{10.1145/3167085, 10.3217/jucs-023-01-0063}.
 % \end{example}
 
-In our next example, the guarded arity is nontrivial:
+% In our next example, the guarded arity is nontrivial:
+% Our next example is the only operation with guarded arity we use:
+Our next example is the guarded step operation:
 %
 \begin{example}[Computational Steps]\label{ex:steps}
     %We define the theory $\calA_{step}$ of computational steps as follows. 
@@ -2976,7 +2978,11 @@ $C[-] = (\textsf{let f = } - \textsf{ in print 'a'; f(5 :: \dyn); print 'b'; f(t
 Then ${C[M_1 \vee M_3]} \equidyn {C[M_1 \vee M_2 \vee M_3]}$, and graduality
 then implies that in any semantics the two programs must have the same behavior.
 %
-However, left-hand term can only produce the traces $\{ a\mho, ab0 \}$ while the right-hand side can produce the traces $\{ a\mho, ab\mho, ab0 \}$. Thus, a semantics satisfying graduality would require the $ab\mho$ to be a possible observation of $M1 \vee M_3$, as the $ab\mho$ lies in the convex hull of its semantics.
+However, the left-hand term can only produce the traces $\{ a\mho, ab0 \}$ while
+the right-hand side can produce the traces $\{ a\mho, ab\mho, ab0 \}$. Thus, a
+semantics satisfying graduality would require the $ab\mho$ to be a possible
+observation of $M1 \vee M_3$, as the $ab\mho$ lies in the convex hull of its
+semantics.
 %
 % More generally, no semantics satisfying graduality can tell exactly which traces
 % a nondeterministic program may produce. Any such semantics can observe trace
