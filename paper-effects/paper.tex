@@ -244,7 +244,7 @@ Despite the generality of the axiomatic approach, its applicability remains
 limited because real-world language features such as effects must still be
 modeled in an ad-hoc manner. It is therefore desirable to apply a similar
 axiomatic treatment to abstract over effects in gradual typing. Monads offer an
-approach to modelling effects in a programming language \cite{39155,
+approach to modeling effects in a programming language \cite{39155,
 MOGGI199155}, and a refinement of the monadic approach known as \emph{algebraic
 effects} uses the notion of \emph{algebraic theories} to describe effects as a
 collection of operations and equations they satisfy \cite{PLOTKIN2001332,
@@ -498,7 +498,7 @@ monadic values capturing when two computations behave the same up-to
 the left side terminating with an error. To perform the full
 graduality proof, we require also an extension of the free algebra
 monad for the theory from sets to act on the error ordering and
-bismilarity relations we use in the proof.
+bisimilarity relations we use in the proof.
 
 The constructions in our framework take place in guarded type theory
 \cite{birkedal-mogelberg-schwinghammer-stovring2011,
@@ -1089,9 +1089,9 @@ transitivity $cc'$, and monotonicity $c \ra c'$ and $c \times c'$, as well as
 generators $\inat,\iarr,\itimes$ that correspond to the tags of the dynamic
 type.
 
-Following Giovannini et al., we specify an equational theory $c \equiv c'$
-on type precision derivations; the idea is that that while the denoted
-relations are not necessarily equal in the denotational semantics, they are
+Following Giovannini et al., we specify an equational theory $c \equiv c'$ on
+type precision derivations; the idea is that while the denoted relations are not
+necessarily equal in the denotational semantics, they are
 \emph{quasi-equivalent}: if two terms are related by $\sem{c}$, then they are
 related by $\sem{c'}$ other up to the insertion of delays, and vice versa. See
 their paper for more details \cite{gtt-sgdt}.
@@ -2847,11 +2847,11 @@ effect operation, and performing an internal computation step.
 %
 While the original formulation of interaction trees was as a coinductive type,
 this has been extended to \emph{guarded} interaction trees which are capable of
-modelling higher-order effects \cite{guarded-interaction-trees}.
+modeling higher-order effects \cite{guarded-interaction-trees}.
 % TODO more to say?
 %
 Recall that for a guarded algebraic theory with no equations, we construct the
-free models using as a type of mixed insuctive/guarded-recursive trees. Our
+free models as a type of mixed inductive/guarded-recursive trees. Our
 construction is closely related to guarded interaction trees, but is in one way
 more general and in another way less so. Our approach is more general in the
 sense that we allow a mix of inductive and guarded operations, whereas with
@@ -3036,7 +3036,7 @@ motivation of Giovannini et al., and with the experience gained in incorporating
 algebraic effects and operational semantics into their framework, we expect it
 will be feasible to extend the semantics to account for such effects. There are
 two key challenges that must be overcome to handle higher-order store. First,
-dynamic allocation must be modelled. In the denotational setting this would take
+dynamic allocation must be modeled. In the denotational setting this would take
 the form of a presheaf over a category of worlds, where the world specifies the
 currently-allocated names. Second, the ability to store functions makes the
 model viciously self-referential. Prior work has investigated the use of guarded
