@@ -19,7 +19,7 @@ Below we address specific points from the reviews:
   [1]. Here, terms carry an algebra for the theory of modules over a
   ring, i.e., the terms support addition and scalar multiplication by
   elements of a ring. The module laws are rewrite rules on terms, such
-  as 0.t → 0. These rewrite rules are Lineal's operational
+  as 0.t → 0. These rewrite rules are part of Lineal's operational
   semantics. Within the module laws, the factorization rules, such as
   α.t + β.t → (α + β).t, apply only when t is closed and normal (i.e.,
   no reduction rule applies).
@@ -27,7 +27,7 @@ Below we address specific points from the reviews:
   Consider an extension of Lineal with casts, an error term ℧, and
   term precision. Define m(t, u, v) = t + (−1).u + v. Then we have
   m(t, t, v) = 0.t + v = v for any closed, normal t. Now let M = ℧ ⊑ N
-  where N is closed and normal. We have
+  where N is closed and normal, and is not ℧. We have
 
     m(M, M, N) = M - M + N → N
 
@@ -37,7 +37,7 @@ Below we address specific points from the reviews:
 
   (The rewrites are valid because ℧ and N are closed and normal.)  Now
   by congruence of term precision we have m(M, M, N) ⊑ m(M, N, N), but
-  the former reduces to a value while the latter errors, which
+  the former reduces to a non-error while the latter errors, which
   graduality forbids.
 
   If we want a gradually-typed quantum programming language, one way
@@ -55,8 +55,8 @@ Below we address specific points from the reviews:
   but it also rewrites to b + Yb − Yb using the fixed point property,
   and the latter expression rewrites to b. To avoid this situation,
   Lineal allows factorization to apply only to closed, normal terms,
-  so cancellation is allowed for finished values and not for running
-  computations.
+  so cancellation is allowed for terms that have finished reducing and
+  not for running computations.
 
   For gradual database programming, consider a multiset semantics of
   SQL, where tables and query results are unordered collections
