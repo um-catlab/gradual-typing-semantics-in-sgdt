@@ -12,21 +12,22 @@ Below we address specific points from the reviews:
 * *Implications for Quantum and Database Programming Languages*
 
   Reviewer A asks what our no-go result for Malcev theories says for
-  research in quantum programming languages, and Reviewer C asks about
+  research in quantum programming languages, and Reviewer C asks
   whether the quantum and database examples discussed in the paper
-  actually violate graduality. For quantum programming, the framework
+  actually violate graduality. For quantum programming, the language
   to which our argument is most directly applicable is Lineal
   [1]. Here, terms carry an algebra for the theory of modules over a
   ring, i.e., the terms support addition and scalar multiplication by
   elements of a ring. The module laws are rewrite rules on terms, such
-  as 0.t → 0.  The factorization rules (a subset of the module laws)
-  such as α.t + β.t → (α + β).t, apply only when t is closed and
-  normal.
+  as 0.t → 0. These rewrite rules are Lineal's operational
+  semantics. Within the module laws, the factorization rules, such as
+  α.t + β.t → (α + β).t, apply only when t is closed and normal (i.e.,
+  no reduction rule applies).
 
   Consider an extension of Lineal with casts, an error term ℧, and
   term precision. Define m(t, u, v) = t + (−1).u + v. Then we have
   m(t, t, v) = 0.t + v = v for any closed, normal t. Now let M = ℧ ⊑ N
-  where N reduces to a value. We have
+  where N is closed and normal. We have
 
     m(M, M, N) = M - M + N → N
 
@@ -34,9 +35,10 @@ Below we address specific points from the reviews:
 
     m(M, N, N) = M - N + N → M = ℧.
 
-  (The rewrites are valid because ℧ and N are closed and normal.)
-  Now by congruence of term precision we have m(M, M, N) ⊑ m(M, N, N),
-  but the former reduces to a value while the latter errors.
+  (The rewrites are valid because ℧ and N are closed and normal.)  Now
+  by congruence of term precision we have m(M, M, N) ⊑ m(M, N, N), but
+  the former reduces to a value while the latter errors, which
+  graduality forbids.
 
   If we want a gradually-typed quantum programming language, one way
   around the no-go result is to disallow factorization involving ℧.
@@ -51,7 +53,7 @@ Below we address specific points from the reviews:
   for a similar reason. Consider the fixed point Yb, which rewrites to
   b + Yb. Without Lineal's restriction, Yb − Yb would rewrite to 0,
   but it also rewrites to b + Yb − Yb using the fixed point property,
-  and the latter expression rewirtes to b. To avoid this situation,
+  and the latter expression rewrites to b. To avoid this situation,
   Lineal allows factorization to apply only to closed, normal terms,
   so cancellation is allowed for finished values and not for running
   computations.
@@ -102,9 +104,10 @@ Below we address specific points from the reviews:
   are not central to the goals of the paper, which is about gradual
   typing in the presence of specific effects with their
   equations. Furthermore, including handlers would not be sufficient
-  to buy us a comparison with GrEff. The comparison would require
-  effect typing, and effect typing with a dynamic type forces effect
-  casts and gradual effect typing.
+  to obtain a comparison with GrEff. The comparison would require
+  effect typing, and if every function type must be castable to and
+  from the dynamic type, then effect typing forces effect casts, i.e.,
+  gradual effect typing.
 
   We expect our framework to be capable of modeling gradual effect
   typing in the style of GrEff, because GrEff works with free
