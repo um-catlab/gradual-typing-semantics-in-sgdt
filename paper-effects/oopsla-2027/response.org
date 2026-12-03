@@ -16,9 +16,9 @@ Below we address specific points from the reviews:
   this is most directly applicable is Lineal [1]. Here, terms carry an
   algebra for the theory of modules over a ring, i.e., the terms
   support addition and scalar multiplication by elements of a
-  ring. The module laws are imposed as rewrite rules on terms,
-  including factorization: α.t + β.t → (α + β).t and multiplication
-  with 0: 0.t → 0.
+  ring. The module laws are imposed as rewrite rules on closed, normal
+  terms, e.g., factorization: α.t + β.t → (α + β).t and
+  multiplication with 0: 0.t → 0.
 
   Define m(t, u, v) = t + (−1).u + v. Then we have m(t, t, v) = 0.t + v = v.
   Now let M = ℧ ⊑ N where N returns a value. We have
@@ -29,36 +29,35 @@ Below we address specific points from the reviews:
 
     m(M, N, N) = M - N + N → M = ℧.
 
-  But by monotonicity we have m(M, M, N) ⊑ m(M, N, N), so N ⊑ ℧.
+  (Note that the rewrites are valid because ℧ is closed and normal.)
+  But now by monotonicity we have m(M, M, N) ⊑ m(M, N, N), but the
+  former returns a value while the latter errors.
 
   If we want a gradually-typed quantum programming language, one way
-  around the no-go result is to exclude the error term ℧ from the
-  cancellation law and have it propagate through sums and scalar
-  multiplciation, e.g., 0.℧ → ℧. This means the module laws only hold
-  for values, and a program fails if any branch of the superposition
-  fails, even a branch that would have later cancelled with another
-  one.
+  around the no-go result is to disallow factorization involving ℧.
+  This would mean that the module laws are program equivalences only
+  for terms that cannot error, and a program fails if any branch of
+  the superposition fails, even a branch that would have later
+  cancelled with another one.
 
-  Removing these equations for the error term would break contextual
-  equivalence (certain terms that you expect to be equal will not be),
-  and the resulting language no longer satisfies full abstraction.
-
-  Lineal already makes a similar restriction for its fixed point
-  combinator.  The fixed point Yb rewrites to b + Yb. By
-  factorization, Yb − Yb rewrites to 0, but it also rewrites to b + Yb
-  − Yb using the fixed point property, and the latter expression
-  rewirtes to b. To avoid this situation, Lineal allows factorization
-  to apply only to closed, normal expressions, so cancellation is
-  allowed for finished values and not for running computations.
+  The restriction of factorization to closed, normal terms was made
+  for a similar reason. Consider the fixed point Yb, which rewrites to
+  b + Yb. By factorization, Yb − Yb rewrites to 0, but it also
+  rewrites to b + Yb − Yb using the fixed point property, and the
+  latter expression rewirtes to b. To avoid this situation, Lineal
+  allows factorization to apply only to closed, normal terms, so
+  cancellation is allowed for finished values and not for running
+  computations.
 
 
   For gradual database programming, consider a multiset semantics of
   SQL, where tables and query results are unordered collections
   allowing duplicate rows. The algebraic theory here consists of a
   `UNION ALL` operation that is commutative and associative, and
-  unital, and a binary subtraction operation `EXCEPT ALL` such that Q
-  EXCEPT ALL Q = ∅. An SQL optimizer may choose to rewrite subqueries
-  according to the laws of the theory. We define a Malcev operation
+  unital, and a binary subtraction operation `EXCEPT ALL` such that
+  (Q UNION ALL S) EXCEPT ALL Q = S. An SQL optimizer may choose to
+  rewrite subqueries according to the laws of the theory. We define a
+  Malcev operation
 
     m(Q, R, S) = (Q UNION ALL S) EXCEPT ALL R.
 
@@ -75,7 +74,7 @@ Below we address specific points from the reviews:
   must still be evaluated.
   
 
-* *Effect Handlers*
+* *Effect Handlers and Gradual Effect Typing*
 
   Reviewer C asks why handlers were not included in our framework. As
   discussed in the paper, handlers are not central to the goals of the
@@ -84,11 +83,8 @@ Below we address specific points from the reviews:
   would require us to abstract over effects in the object language,
   and as a consequence, our treatment would be limited by the
   expressivity of the effects that are describable in the
-  language. Furthermore, including handlers leads to the mostly
-  orthogonal question of gradual *effects* in that if we add handlers
-  to the language, we would want to also add gradual effect
-  typing. This is already explored in the GrEff paper, and it is
-  unrelated to the goals of the present work.
+  language. Furthermore, including handlers would not be sufficient to
+  buy us a comparison with GrEff.
 
   We expect our framework to be capable of modeling gradual effect
   typing in the style of GrEff, because GrEff works with free
