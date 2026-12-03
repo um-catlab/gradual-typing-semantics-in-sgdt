@@ -16,12 +16,14 @@ Below we address specific points from the reviews:
   this is most directly applicable is Lineal [1]. Here, terms carry an
   algebra for the theory of modules over a ring, i.e., the terms
   support addition and scalar multiplication by elements of a
-  ring. The module laws are imposed as rewrite rules on closed, normal
-  terms, e.g., factorization: α.t + β.t → (α + β).t and
-  multiplication with 0: 0.t → 0.
+  ring. The module laws are rewrite rules on terms, such as 0.t → 0.
+  The factorization rules (a subset of the module laws) such as α.t +
+  β.t → (α + β).t, apply only when t is closed and normal.
 
-  Define m(t, u, v) = t + (−1).u + v. Then we have m(t, t, v) = 0.t + v = v.
-  Now let M = ℧ ⊑ N where N returns a value. We have
+  Consider an extension of Lineal with casts, an error term ℧, and
+  term precision. Define m(t, u, v) = t + (−1).u + v. Then we have
+  m(t, t, v) = 0.t + v = v.  Now let M = ℧ ⊑ N where N is a
+  value. We have
 
     m(M, M, N) = M - M + N → N
 
@@ -30,23 +32,24 @@ Below we address specific points from the reviews:
     m(M, N, N) = M - N + N → M = ℧.
 
   (Note that the rewrites are valid because ℧ is closed and normal.)
-  But now by monotonicity we have m(M, M, N) ⊑ m(M, N, N), but the
-  former returns a value while the latter errors.
+  Now by congruence of term precision we have m(M, M, N) ⊑ m(M, N, N),
+  but the former is a value while the latter errors.
 
   If we want a gradually-typed quantum programming language, one way
   around the no-go result is to disallow factorization involving ℧.
   This would mean that the module laws are program equivalences only
-  for terms that cannot error, and a program fails if any branch of
-  the superposition fails, even a branch that would have later
-  cancelled with another one.
+  for terms that cannot error. Then to prevent stuck terms, we add a
+  rewrite saying that a sum with an erroring summand also errors,
+  i.e., ℧ + u → ℧. The result is that a program fails whenever a
+  branch that interference would have cancelled fails.
 
   The restriction of factorization to closed, normal terms was made
   for a similar reason. Consider the fixed point Yb, which rewrites to
-  b + Yb. By factorization, Yb − Yb rewrites to 0, but it also
-  rewrites to b + Yb − Yb using the fixed point property, and the
-  latter expression rewirtes to b. To avoid this situation, Lineal
-  allows factorization to apply only to closed, normal terms, so
-  cancellation is allowed for finished values and not for running
+  b + Yb. Without Lineal's restriction, Yb − Yb would rewrite to 0,
+  but it also rewrites to b + Yb − Yb using the fixed point property,
+  and the latter expression rewirtes to b. To avoid this situation,
+  Lineal allows factorization to apply only to closed, normal terms,
+  so cancellation is allowed for finished values and not for running
   computations.
 
 
@@ -72,6 +75,19 @@ Below we address specific points from the reviews:
   require statically tracking errors in the optimizer. A subquery
   whose result cancels must then be proved unable to error, or else it
   must still be evaluated.
+
+
+  Reviewer A asks whether the difficulty with gradual typing and
+  certain effects is a limitation of the current work. The difficulty
+  is not a consequence of our lifting condition being only
+  sufficient. The gap between sufficient and necessary conditions has
+  to do with the intermediate class of theories, such as
+  nondeterminism. Our no-go argument uses only the two equations of a
+  Malcev theory, congruence of term precision, and the error being the
+  least element, so it applies to any gradually-typed language in
+  which the equations hold for programs that error.  The tradeoff is
+  that the equations can be kept only for programs that cannot error,
+  as discussed in the examples above.
   
 
 * *Effect Handlers and Gradual Effect Typing*
@@ -84,7 +100,9 @@ Below we address specific points from the reviews:
   and as a consequence, our treatment would be limited by the
   expressivity of the effects that are describable in the
   language. Furthermore, including handlers would not be sufficient to
-  buy us a comparison with GrEff.
+  buy us a comparison with GrEff. The comparison needs effect typing,
+  and effect typing with a dynamic type forces effect casts and
+  gradual effect typing.
 
   We expect our framework to be capable of modeling gradual effect
   typing in the style of GrEff, because GrEff works with free
