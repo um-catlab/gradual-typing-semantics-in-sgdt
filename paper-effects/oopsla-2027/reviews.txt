@@ -1,0 +1,134 @@
+OOPSLA 2027 Paper #553 Reviews and Comments
+===========================================================================
+Paper #553 Which Effects are Compatible with Gradual Typing?
+
+
+Review #553A
+===========================================================================
+
+Overall merit
+-------------
+3. Weak Accept - lean positive, but will not argue to accept
+
+Paper summary
+-------------
+Prior work introduced a denotational semantics for gradual typing based on guarded type theory.
+This paper extends that work to algebraic effects and identifies sufficient conditions for an algebraic theory to be compatible with graduality.
+Given a suitable instantiation of the desired algebraic effects, the framework generates both an operational and a denotational semantics, along with an adequacy proof relating the two.
+Thanks to adequacy, the dynamic gradual guarantee can then be established both as a denotational statement and as a more conventional operational one.
+Most of the technical development adapts and re-establishes the recipes of Giovannini et al. for guarded algebraic theories.
+The authors present two "case studies" to demonstrate the applicability of the framework: one instantiation for free theories and one for monad transformers.
+Through these two generic constructions, the framework supports various combinations of common effects.
+
+Detailed review
+---------------
+I reviewed this submission in the previous OOPSLA round, and my overall view hasn't changed much:
+I think it makes a solid contribution to the theory of gradual typing, but its presentation may keep it from reaching the broader OOPSLA audience.
+The main improvement in this revision is the new framing, which clarifies the contributions (one of the concerns last round), though the presentation issues remain.
+
+## Framing
+
+I like the new framing and think it's a meaningful improvement over the previous version.
+The contributions now center on a new insight gained from developing the framework, namely under what conditions effects are compatible with gradual typing, rather than on simplifying tedious proofs and reformulating languages (which is still nice).
+The revision also makes clearer the contribution of connecting the operational and denotational semantics, which I think is a neat result.
+That said, I have two concerns about the introduction.
+
+First, I got completely lost in the explanation of the problem (L77--L96), even though I see the point you're making (and it's a good one).
+Some context seems to be missing, and some concepts aren't properly introduced.
+It might help to postpone some of the technical details and focus on intuition here, and to connect more explicitly back to the concrete example on L51--L55.
+That said, I think this is fixable in a minor revision.
+
+Second, the case for why the incompatibility result matters feels a bit weak.
+As you note, the theories you showcase are unusual.
+I can buy that the result is potentially useful, but the relational database and quantum PL examples feel somewhat speculative to me.
+Expanding on these negative results might help.
+
+## Presentation
+
+The presentation relies heavily on technical machinery from prior work, and the later sections get hard to follow.
+The revision makes some modest improvements here (e.g., more explanation in Sec. 5), but my assessment on this front hasn't changed.
+That said, as in the last round, I remain positive about the work despite these presentation issues.
+
+## Changes requested last round
+
+Overall, I think this revision addresses most of the issues we raised last round (presentation aside), including the discussion of GrEff, effect handlers, and guarded operations.
+
+Questions for authors to answer in their response
+-------------------------------------------------
+This work suggests that it's difficult to add gradual typing to settings with incompatible effects (e.g., quantum PL).
+What would you suggest to researchers in those areas (assuming giving up is not an option :P)?
+Is this a limitation of the current work (i.e., your condition being only sufficient) that you plan to explore in future work, or is there a tradeoff that could get around it (similar to how people combine gradual typing and noninterference by giving up some properties or features)?
+
+
+
+Review #553B
+===========================================================================
+
+Overall merit
+-------------
+4. Accept - will argue to accept
+
+Paper summary
+-------------
+The paper presents a gradual type system for a language parametrised by an algebraic theory describing both the effects and guarded operations such as the stepping θ. In this general setting, the authors develop operational and denotational semantics, prove adequacy and graduality, and show how the theory can be instantiated to obtain the trace-based graduality theorem for interaction trees, as well as monad transformers for exceptions and state.
+
+The paper is a revision of an OOPSLA 2026 submission. Aside from the expanded discussion on effect handlers and related work, the main addition is a neat proof that gradual typing is incompatible with algebraic theories featuring a Malcev operation, i.e. $f$ satisfying $f(x, x, y) = y$ and $f(x, y, y) = x$.
+
+Detailed review
+---------------
+In the previous round, we decided on a major revision due to the following issues with the paper:
+
+> - a more thorough explanation of the technical devices imported from previous work;
+> - clarification of the novelty of the contribution and its anticipated impact;
+> - a discussion of the relationship to existing work, in particular GrEff;
+> - a discussion of how effect handlers might be incorporated into the framework;
+> - the absence of guarded operations other than θ.
+
+Almost all the points raised have been thoroughly addressed. The only exception is the first one where I don't see any differences from the original submission. However, I have no strong reservations about this as it's more about presentation than content and much of the paper is already readable and self-contained.
+
+In addition, the new result on the incompatibility of gradual typing with Malcev operations is a strong addition, so I am happy to recommend acceptance.
+
+
+
+Review #553C
+===========================================================================
+
+Overall merit
+-------------
+2. Weak Reject - lean negative, but will not argue to reject
+
+Paper summary
+-------------
+This paper proposes a framework for the specification of gradually typed languages that is parameterized by algebraic theories for effects. 
+When the framework is instantiated and certain sufficient conditions are met, then the language is guaranteed to satisfy the graduality property. 
+The paper shows that common effects such as exceptions and operations on a global state can be accommodated in the framework.
+
+Detailed review
+---------------
+Graduality is an important property of gradually typed languages. It is also hard make graduality coexist with certain PL features.  This problem has spawned long quests in the past. Notable examples are the quests on simultaneously accommodating graduality + polymorphism and noninterference + graduality.   
+Any progress that leads to proving graduality of languages quickly is very welcome in this space, and effects are a relevant feature of modern programming languages. 
+
+This paper has several strengths: 
+
+- The approach is right. Elevating a uniform abstract structure as the subject of proofs, so to accommodate various instances with it, is a fine, fruitful, and well-appreciated approach, perfectly aligned with rigorous PL research. The 'technology' being used (guarded algebraic theories, free algebras, logical relations) is rather sophisticated, but I cannot say whether alternative domain structures and logics would be better to get the same results. 
+
+- By the nature of the contribution, the paper needs to cover a lot of theory and the authors put effort to do their best: It is clear that the authors spent a long time designing the pieces of this puzzle and choosing the notation being adopted. The development seems precise and competently laid out. 
+
+- Results are appealing. Instantiating the framework with your language grants you graduality (not for free but) for the much more limited effort of proving a condition property on your effects. 
+
+I still have a few reservations about this paper. 
+
+- Effect handlers are missing. The discussion in Section 9.1 makes it seem as though capturing effect handlers is low-hanging fruit. I do not understand why the present paper has not addressed them. Perhaps, I would prefer this work to go out in its complete form, with effect handlers. Notice that effect handlers would allow this work to be fully compared with other works, say, GrEff (which includes effect handlers). I also suppose that, with effect handlers, you can also catch operations in other domains, for example control operators (delimited control). 
+
+- One of the drawbacks of this paper is the disconnect between its conversation level and that of most programming language practitioners. Even the title 'Which Effects are Compatible with Gradual Typing?' makes me pause, I have to admit that after reading the paper I do not know how to answer that question. We learn that effects whose equations form groups and rings are off the table. Then, what effects are out? The text mentions a couple of hypothetical examples but they are sort of unknown examples and remarks are vague in that discussion. It is also hard to imagine what goes wrong, even if you go and see these examples, because the argument being made is based on the reasoning that their effect equations must force some conclusion. Do those examples actually violate graduality? Similarly, we learn that effects with a free-model monad lifting property are compatible with graduality. In my opinion, the paper needs to do a much better job to translate their findings into something relatable. 
+  
+- The paper instantiates the framework to establish that some languages satisfy graduality. I hoped that this would have led to the implementation of such correct languages, once we discovered they are correct. 
+
+
+Other minor remarks: 
+
+- Lack of initial motivation: What is the problem with effects and graduality? Why is it a challenge? 
+
+- Very minor: A limitation of the work is that, though the effect operations are parameterized, the base language remains a simply-typed lambda-calculus (integers, function type, and product type) with gradual typing. 
+
+- End of page 2: I would clarify what 'module' is about, perhaps is it about modular arithmetic? I do not think you are saying that module systems are incompatible with graduality (GrEff has modules and satisfies graduality).

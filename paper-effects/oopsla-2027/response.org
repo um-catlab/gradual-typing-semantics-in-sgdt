@@ -1,0 +1,104 @@
+We thank the reviewers for their helpful feedback. In the revision, we
+plan to improve the clarity of exposition, particularly in the
+introduction. We plan to make more prominent the three classes of
+algebraic theories we've identified (i.e., those that fit into our
+framework, those that are incompatible with graduality, and those that
+lie in a middle ground requiring future study). We also plan to
+elaborate on the significance of our no-go result for theories with a
+Malcev operation.
+
+Below we address specific points from the reviews:
+
+* *Implications for Quantum and Database Programming Languages*
+
+  Reviewer A asks what our no-go result for Malcev theories says for
+  research in quantum programming languages. The framework to which
+  this is most directly applicable is Lineal [1]. Here, terms carry an
+  algebra for the theory of modules over a ring, i.e., the terms
+  support addition and scalar multiplication by elements of a
+  ring. The module laws are imposed as rewrite rules on terms,
+  including factorization: α.t + β.t → (α + β).t and multiplication
+  with 0: 0.t → 0.
+
+  Define m(t, u, v) = t + (−1).u + v. Then we have m(t, t, v) = 0.t + v = v.
+  Now let M = ℧ ⊑ N where N returns a value. We have
+
+    m(M, M, N) = M - M + N → N
+
+  and
+
+    m(M, N, N) = M - N + N → M = ℧.
+
+  But by monotonicity we have m(M, M, N) ⊑ m(M, N, N), so N ⊑ ℧.
+
+  If we want a gradually-typed quantum programming language, one way
+  around the no-go result is to exclude the error term ℧ from the
+  cancellation law and have it propagate through sums and scalar
+  multiplciation, e.g., 0.℧ → ℧. This means the module laws only hold
+  for values, and a program fails if any branch of the superposition
+  fails, even a branch that would have later cancelled with another
+  one.
+
+  Removing these equations for the error term would break contextual
+  equivalence (certain terms that you expect to be equal will not be),
+  and the resulting language no longer satisfies full abstraction.
+
+  Lineal already makes a similar restriction for its fixed point
+  combinator.  The fixed point Yb rewrites to b + Yb. By
+  factorization, Yb − Yb rewrites to 0, but it also rewrites to b + Yb
+  − Yb using the fixed point property, and the latter expression
+  rewirtes to b. To avoid this situation, Lineal allows factorization
+  to apply only to closed, normal expressions, so cancellation is
+  allowed for finished values and not for running computations.
+
+
+  For gradual database programming, consider a multiset semantics of
+  SQL, where tables and query results are unordered collections
+  allowing duplicate rows. The algebraic theory here consists of a
+  `UNION ALL` operation that is commutative and associative, and
+  unital, and a binary subtraction operation `EXCEPT ALL` such that Q
+  EXCEPT ALL Q = ∅. An SQL optimizer may choose to rewrite subqueries
+  according to the laws of the theory. We define a Malcev operation
+
+    m(Q, R, S) = (Q UNION ALL S) EXCEPT ALL R.
+
+  Then with M = ℧ and N returning a value, we have that `(M UNION ALL
+  N) EXCEPT ALL M` is rewritten to N and returns rows, while `(M UNION
+  ALL N) EXCEPT ALL N` is rewritten to M and errors.
+
+  One way around this would be to evaluate terms strictly in ℧, so
+  that the first expression above errors because M errors. What this
+  looks like for SQL is that the optimizer would rewrite only when it
+  can prove that the eliminated subquery cannot fail. This would
+  require statically tracking errors in the optimizer. A subquery
+  whose result cancels must then be proved unable to error, or else it
+  must still be evaluated.
+  
+
+* *Effect Handlers*
+
+  Reviewer C asks why handlers were not included in our framework. As
+  discussed in the paper, handlers are not central to the goals of the
+  paper, which is about gradual typing in the presence of specific
+  effects with their equations. Fitting handlers into our framework
+  would require us to abstract over effects in the object language,
+  and as a consequence, our treatment would be limited by the
+  expressivity of the effects that are describable in the
+  language. Furthermore, including handlers leads to the mostly
+  orthogonal question of gradual *effects* in that if we add handlers
+  to the language, we would want to also add gradual effect
+  typing. This is already explored in the GrEff paper, and it is
+  unrelated to the goals of the present work.
+
+  We expect our framework to be capable of modeling gradual effect
+  typing in the style of GrEff, because GrEff works with free
+  theories, which fit into our framework. However, actually changing
+  the framework to accommodate gradual effect typing would require a
+  significant amount of additional work, including formulating a
+  relational interpretation of effect typing. This would further
+  complicate the model in exchange for a result that already exists in
+  the GrEff work and is not very relevant to the questions we address
+  in this paper.
+
+
+[1]: Pablo Arrighi and Gilles Dowek. Lineal: A Linear-Algebraic Lambda-Calculus. Logical Methods in Computer Science. https://lmcs.episciences.org/3203
