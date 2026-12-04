@@ -40,14 +40,15 @@ Below we address specific points from the reviews:
   the former reduces to a non-error while the latter errors, which
   graduality forbids.
 
-  If we want a gradually-typed quantum programming language, one way
-  around the no-go result is to disallow factorization involving ℧.
+  If we want a gradually-typed quantum programming language, a natural
+  approach to try would be to disallow factorization involving ℧.
   This would mean that the module laws are program equivalences only
   for terms that cannot error. Then to prevent stuck terms, we add
   rewrite rules saying that errors propagate through sums and through
   multiplication by non-zero scalars, e.g., ℧ + u → ℧. The result is
   that a program fails whenever a branch that interference would have
-  cancelled fails.
+  cancelled fails. Note that this is all speculative, and it remains
+  as future work to further investigate this approach.
 
   The restriction of factorization to closed, normal terms was made
   for a similar reason. Consider the fixed point Yb, which rewrites to
@@ -73,13 +74,14 @@ Below we address specific points from the reviews:
   N) EXCEPT ALL M` is rewritten to N and returns rows, while `(M UNION
   ALL N) EXCEPT ALL N` is rewritten to M and errors.
 
-  One way around this would be to evaluate terms strictly in ℧, so
-  that the first expression above errors because M errors. What this
-  looks like for SQL is that the optimizer would rewrite only when it
-  can prove that the eliminated subquery cannot fail. This would
-  require statically tracking errors in the optimizer. A subquery
-  whose result cancels must then be proved unable to error, or else it
-  must still be evaluated.
+  A potential way around this would be to evaluate terms strictly in
+  ℧, so that the first expression above errors because M errors. What
+  this looks like for SQL is that the optimizer would rewrite only
+  when it can prove that the eliminated subquery cannot fail. This
+  would require statically tracking errors in the optimizer. A
+  subquery whose result cancels must then be proved unable to error,
+  or else it must still be evaluated. As with the quantum example
+  above, this approach is speculative and remains future work.
 
 * *The Difficulty Is Not a Limitation of the Framework*
 
@@ -115,9 +117,10 @@ Below we address specific points from the reviews:
   the framework to accommodate gradual effect typing would require a
   significant amount of additional work, including formulating a
   relational interpretation of effect typing. This would further
-  complicate the model in exchange for a result that already exists in
-  the GrEff work and is not very relevant to the questions we address
-  in this paper.
+  complicate the model to re-derive an existing theorem established in
+  the GrEff paper. Since the questions this paper asks are about
+  effects with their equations, we decided to leave gradual effect
+  typing to future work.
 
 
 [1]: Pablo Arrighi and Gilles Dowek. Lineal: A Linear-Algebraic Lambda-Calculus. Logical Methods in Computer Science. https://lmcs.episciences.org/3203
