@@ -11,18 +11,40 @@ Below we address specific points from the reviews:
 
 * *Implications for Quantum and Database Programming Languages*
 
-  Reviewer A asks what our no-go result for Malcev theories says for
-  research in quantum programming languages, and Reviewer C asks
-  whether the quantum and database examples discussed in the paper
-  actually violate graduality. For quantum programming, the language
-  to which our argument is most directly applicable is Lineal
-  [1]. Here, terms carry an algebra for the theory of modules over a
-  ring, i.e., the terms support addition and scalar multiplication by
-  elements of a ring. The module laws are rewrite rules on terms, such
-  as 0.t → 0. These rewrite rules are part of Lineal's operational
-  semantics. Within the module laws, the factorization rules, such as
-  α.t + β.t → (α + β).t, apply only when t is closed and normal (i.e.,
-  no reduction rule applies).
+  Reviewer A asks about implications of our no-go result for Malcev
+  theories on quantum programming languages, and whether the
+  difficulty with such effects is a limitation of our work or a
+  tradeoff. Reviewer C asks whether the quantum and database examples
+  discussed in the paper actually violate graduality. There are two
+  cases to distinguish:
+
+  1. For theories with a Malcev operation, there is an actual
+     incompatibility, and it is independent of our framework. The
+     no-go argument uses only the two equations of a Malcev theory,
+     congruence of term precision, and the error being the least
+     element, so it applies to any gradually-typed language in which
+     the equations of the algebraic theory hold for programs that may
+     error. For such languages to satisfy graduality, a tradeoff is
+     required; this is discussed further below.
+
+  2. There is a class of intermediate theories that lie between the
+     Malcev theories and the theories that fit our framework. These
+     include join-semilattices, modeling nondeterminism. Such theories
+     do not satisfy our lifting condition, which is sufficient for the
+     graduality proof but does not appear to be necessary. The no-go
+     result does not rule out these theories. Adapting our framework
+     to accommodate them is future work.
+
+  The remainder of this section is about the Malcev case.
+
+  For quantum programming, the language to which our argument is most
+  directly applicable is Lineal [1]. Here, terms carry an algebra for
+  the theory of modules over a ring, i.e., the terms support addition
+  and scalar multiplication by elements of a ring. The module laws are
+  rewrite rules on terms, such as 0.t → 0. These rewrite rules are
+  part of Lineal's operational semantics. Within the module laws, the
+  factorization rules, such as α.t + β.t → (α + β).t, apply only when
+  t is closed and normal (i.e., no reduction rule applies).
 
   Consider an extension of Lineal with casts, an error term ℧, and
   term precision. Define m(t, u, v) = t + (−1).u + v. Then we have
@@ -47,17 +69,17 @@ Below we address specific points from the reviews:
   rewrite rules saying that errors propagate through sums and through
   multiplication by non-zero scalars, e.g., ℧ + u → ℧. The result is
   that a program fails whenever a branch that interference would have
-  cancelled fails. Note that this is all speculative, and it remains
-  as future work to further investigate this approach.
+  cancelled fails. Note that this fix is speculative; we have not
+  worked out such a language, and doing so is future work.
 
-  The restriction of factorization to closed, normal terms was made
-  for a similar reason. Consider the fixed point Yb, which rewrites to
-  b + Yb. Without Lineal's restriction, Yb − Yb would rewrite to 0,
-  but it also rewrites to b + Yb − Yb using the fixed point property,
-  and the latter expression rewrites to b. To avoid this situation,
-  Lineal allows factorization to apply only to closed, normal terms,
-  so cancellation is allowed for terms that have finished reducing and
-  not for running computations.
+  Lineal's own restriction of factorization to closed, normal terms
+  was made for a similar reason. Consider the fixed point Yb, which
+  rewrites to b + Yb. Without Lineal's restriction, Yb − Yb would
+  rewrite to 0, but it also rewrites to b + Yb − Yb using the fixed
+  point property, and the latter expression rewrites to b. To avoid
+  this situation, Lineal allows factorization to apply only to closed,
+  normal terms, so cancellation is allowed for terms that have
+  finished reducing and not for running computations.
 
   For gradual database programming, consider a multiset semantics of
   SQL, where tables and query results are unordered collections
@@ -83,19 +105,17 @@ Below we address specific points from the reviews:
   or else it must still be evaluated. As with the quantum example
   above, this approach is speculative and remains future work.
 
-* *The Difficulty Is Not a Limitation of the Framework*
-
-  Reviewer A asks whether the difficulty with gradual typing and
-  certain effects is a limitation of the current work. The difficulty
-  is not a consequence of our lifting condition being only
-  sufficient. The gap between sufficient and necessary conditions has
-  to do with the intermediate class of theories, such as
-  nondeterminism. Our no-go argument uses only the two equations of a
-  Malcev theory, congruence of term precision, and the error being the
-  least element, so it applies to any gradually-typed language in
-  which the equations hold for programs that error.  The tradeoff is
-  that the equations can be kept only for programs that cannot error,
-  as discussed in the examples above.
+  
+  In both examples, the proposed tradeoff is the same in that the
+  equations of the theory are kept only for programs that cannot
+  error. A consequence of this approach is that we lose certain
+  contextual equivalences. For example, in a static language where the
+  laws of the theory hold for all programs, λf. f() − f() and λf. 0
+  are contextually equivalent. However, in the gradual extension with
+  the above-proposed fix, they are not. A context can provide a
+  function f that errors, in which case first program errors while the
+  second returns 0. As a result, the embedding of the static language
+  into the gradual extension is not fully abstract [2].
   
 
 * *Effect Handlers and Gradual Effect Typing*
@@ -124,3 +144,4 @@ Below we address specific points from the reviews:
 
 
 [1]: Pablo Arrighi and Gilles Dowek. Lineal: A Linear-Algebraic Lambda-Calculus. Logical Methods in Computer Science. https://lmcs.episciences.org/3203
+[2]: Koen Jacobs, Amin Timany, and Dominique Devriese. Fully Abstract from Static to Gradual. POPL 2021. https://doi.org/10.1145/3434288
